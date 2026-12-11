@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Bachhu Gayathri">
+  <meta name="description" content="Portfolio of Bachhu Gayathri, Computer Science and Engineering student specializing in AI and Machine Learning.">
+  <title>Bachhu Gayathri | Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    :root {
+      --bg: #080808; --panel: #171717; --panel2: #202020;
+      --text: #fff; --muted: #b8b8b8; --accent: #ff3d72;
+      --border: rgba(255,255,255,.09);
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 88%); margin: auto; }
+    header { min-height: 100vh; background: radial-gradient(circle at 80% 35%, rgba(255,61,114,.13), transparent 32%), var(--bg); }
+    nav { height: 85px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 29px; font-weight: 800; letter-spacing: 1px; }
+    .logo span, .accent { color: var(--accent); }
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    .nav-links a { color: #eee; font-size: 14px; transition: .25s; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; background: none; border: 0; color: white; font-size: 25px; cursor: pointer; }
+    .hero { min-height: calc(100vh - 85px); display: flex; align-items: center; padding: 70px 0 100px; }
+    .hero-layout { width: 100%; display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .hero-content { max-width: 800px; }
+    .hero-photo-wrap { justify-self: end; width: min(100%, 330px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 2px solid rgba(255,61,114,.55); box-shadow: 0 20px 60px rgba(255,61,114,.13); background: var(--panel); }
+    .hero-photo { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 28%; }
+    .hero-actions .btn.secondary { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.04); }
+    .hero-actions .btn.secondary:hover { border-color: var(--accent); }
+    @media (max-width: 850px) { .hero-layout { grid-template-columns: 1fr 260px; gap: 28px; } }
+    @media (max-width: 650px) { .hero-layout { grid-template-columns: 1fr; } .hero-photo-wrap { grid-row: 1; justify-self: start; width: min(70%, 230px); margin-bottom: 8px; } }
+    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.15; margin: 15px 0; }
+    .hero h2 { font-size: clamp(21px, 3vw, 30px); font-weight: 500; color: #ddd; margin-bottom: 20px; }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 23px; border: 1px solid var(--accent); border-radius: 6px; font-size: 14px; font-weight: 600; transition: .25s; }
+    .btn.primary { background: var(--accent); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255,61,114,.2); }
+    section { padding: 85px 0; }
+    .section-label { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 600; }
+    .section-title { font-size: clamp(30px, 4vw, 43px); margin: 7px 0 35px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 45px; align-items: start; }
+    .about-copy { color: var(--muted); }
+    .quick-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .fact, .card, .skill-group, .education-item { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .fact strong { display: block; color: var(--accent); font-size: 22px; }
+    .fact span { color: var(--muted); font-size: 13px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-group h3 { font-size: 17px; margin-bottom: 12px; }
+    .skill-group p { color: var(--muted); font-size: 14px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { display: flex; flex-direction: column; transition: .25s; }
+    .card:hover, .education-item:hover { transform: translateY(-5px); border-color: rgba(255,61,114,.5); }
+    .card-icon { color: var(--accent); font-size: 28px; margin-bottom: 16px; }
+    .card h3 { font-size: 19px; line-height: 1.4; margin-bottom: 10px; }
+    .date { color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tags span { background: #2b2025; color: #ff9bb7; padding: 4px 9px; border-radius: 20px; font-size: 11px; }
+    .education-list { display: grid; gap: 15px; }
+    .education-item { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .education-item h3 { font-size: 17px; }
+    .education-item p, .education-item small { color: var(--muted); font-size: 13px; }
+    .score { color: var(--accent); white-space: nowrap; font-weight: 600; font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    .simple-list { padding-left: 20px; color: var(--muted); }
+    .simple-list li { margin: 9px 0; font-size: 14px; }
+    .contact-box { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 30px; }
+    .contact-box p { color: var(--muted); margin: 10px 0; }
+    .contact-box i { color: var(--accent); width: 25px; }
+    .socials { display: flex; gap: 18px; margin-top: 20px; }
+    .socials a { color: #ddd; font-size: 23px; }
+    .socials a:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 22px; color: #888; font-size: 12px; }
+    @media (max-width: 850px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 75px; right: 6%; width: 220px; padding: 20px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; flex-direction: column; align-items: flex-start; gap: 16px; z-index: 5; }
+      .nav-links.show { display: flex; }
+      .hero { min-height: 85vh; padding: 55px 0; }
+      .about-grid, .two-col { grid-template-columns: 1fr; }
+      .project-grid, .skills-grid { grid-template-columns: 1fr; }
+      .education-item { align-items: flex-start; flex-direction: column; gap: 5px; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home"><span>G</span>ayathri.</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+          <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <div class="hero-layout">
+        <div class="hero-content">
+          <div class="eyebrow">Final-year B.Tech student · AI &amp; ML</div>
+          <h1>Hi, I'm <span class="accent">Gayathri</span></h1>
+          <h2>Aspiring Software Developer</h2>
+          <p>
+            I am pursuing B.Tech in Computer Science and Engineering with a specialization in
+            Artificial Intelligence and Machine Learning at the Institute of Aeronautical Engineering,
+            Hyderabad. I enjoy software development, problem-solving, and building practical
+            applications using Java, Python, web technologies, and machine learning.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Explore My Projects <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn" href="#contact">Get in Touch</a>
+            <a class="btn secondary" href="Gayathri_Resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> View Resume</a>
+            <a class="btn secondary" href="Gayathri_Resume.pdf" download><i class="fa-solid fa-download"></i> Download Resume</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="Gayathri_Photo.webp" alt="Portrait of Bachhu Gayathri">
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-label">Introduction</div>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <p class="about-copy">
+            I am a Computer Science and Engineering student specializing in AI and Machine Learning.
+            My technical foundation includes Java, Python, SQL, Object-Oriented Programming, Data
+            Structures and Algorithms, DBMS, Operating Systems, and Computer Networks. I have
+            developed projects in full-stack application development, machine learning, and
+            recommendation systems. I am eager to contribute to a software development team while
+            continuously learning and improving my technical skills.
+          </p>
+          <div class="quick-facts">
+            <div class="fact"><strong>9.03/10</strong><span>B.Tech CGPA</span></div>
+            <div class="fact"><strong>150+</strong><span>LeetCode problems</span></div>
+            <div class="fact"><strong>3rd Place</strong><span>College Hackathon 2025</span></div>
+            <div class="fact"><strong>2027</strong><span>Expected graduation</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">My technical toolkit</div>
+        <h2 class="section-title">Skills &amp; Technologies</h2>
+        <div class="skills-grid">
+          <div class="skill-group"><h3><i class="fa-solid fa-code accent"></i> Programming Languages</h3><p>Java, Python, JavaScript</p></div>
+          <div class="skill-group"><h3><i class="fa-solid fa-laptop-code accent"></i> Core Concepts</h3><p>Core Java, OOP, DSA, DBMS, Operating Systems, Computer Networks</p></div>
+          <div class="skill-group"><h3><i class="fa-solid fa-database accent"></i> Databases</h3><p>SQL, MySQL</p></div>
+          <div class="skill-group"><h3><i class="fa-solid fa-globe accent"></i> Web Technologies</h3><p>HTML, CSS, React.js, FastAPI, REST API</p></div>
+          <div class="skill-group"><h3><i class="fa-solid fa-screwdriver-wrench accent"></i> Tools &amp; Platforms</h3><p>Git, GitHub, Microsoft Azure, AWS</p></div>
+          <div class="skill-group"><h3><i class="fa-solid fa-brain accent"></i> Machine Learning</h3><p>Scikit-learn, Pandas, NumPy, PyTorch</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">What I've built</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+          <article class="card">
+            <i class="fa-solid fa-shield-halved card-icon"></i>
+            <div class="date">January 2026 – February 2026</div>
+            <h3>Adversarial Attack and Defense Framework for Robust Image Classification Models</h3>
+            <p>Developed a full-stack application using Python, PyTorch, FastAPI, React.js, and CIFAR-10 to evaluate image-classification models against adversarial attacks. Implemented attack and defense algorithms, improving adversarial accuracy from approximately 52% to 75%. Integrated backend APIs with a React dashboard to display clean, attacked, and defended predictions, confidence scores, and model performance.</p>
+            <div class="tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>React.js</span><span>CIFAR-10</span></div>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-chart-line card-icon"></i>
+            <div class="date">November 2025 – December 2025</div>
+            <h3>AI-Powered Student Performance Predictor</h3>
+            <p>Designed a student analytics system using Python, Machine Learning, and Scikit-learn to predict academic outcomes from attendance, assignments, and assessments. Integrated a Supabase Edge Function with an AI model to generate predicted grades, pass probability, academic risk levels, and personalized improvement recommendations.</p>
+            <div class="tags"><span>Python</span><span>Scikit-learn</span><span>Supabase</span><span>Machine Learning</span></div>
+          </article>
+          <article class="card">
+            <i class="fa-solid fa-film card-icon"></i>
+            <div class="date">July 2025 – August 2025</div>
+            <h3>Movie Recommendation System</h3>
+            <p>Developed a content-based movie recommendation system using Python, Pandas, Scikit-learn, and NLP techniques. Used TF-IDF Vectorization and Cosine Similarity to suggest movies based on genres, keywords, and user preferences, achieving approximately 85–90% recommendation relevance across evaluation datasets.</p>
+            <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>NLP</span><span>TF-IDF</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-label">Academic background</div>
+        <h2 class="section-title">Education</h2>
+        <div class="education-list">
+          <div class="education-item">
+            <div><h3>Institute of Aeronautical Engineering, Hyderabad</h3><p>B.Tech – Computer Science and Engineering (Artificial Intelligence and Machine Learning) · 2023–2027</p></div>
+            <div class="score">CGPA: 9.03/10</div>
+          </div>
+          <div class="education-item">
+            <div><h3>Narayana Junior College, Hyderabad</h3><p>Intermediate – MPC · 2021–2023</p></div>
+            <div class="score">982/1000</div>
+          </div>
+          <div class="education-item">
+            <div><h3>St. Mary's Vidyaniketan High School, Hyderabad</h3><p>SSC · 2019–2021</p></div>
+            <div class="score">GPA: 10.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="container">
+        <div class="section-label">Beyond academics</div>
+        <h2 class="section-title">Achievements &amp; Certifications</h2>
+        <div class="two-col">
+          <div class="card">
+            <i class="fa-solid fa-trophy card-icon"></i>
+            <h3>College Hackathon 2025 – Code For Health</h3>
+            <p>Achieved 3rd place by collaborating on a smart healthcare platform integrating real-time health tracking, disease detection, appointment booking, and automated healthcare reminders.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-certificate card-icon"></i>
+            <h3>Certifications</h3>
+            <ul class="simple-list">
+              <li>Java Basics – HackerRank (December 2026)</li>
+              <li>Python Essentials 1 – Cisco Networking Academy (January 2026)</li>
+              <li>Micro Certification – ServiceNow (February 2026)</li>
+              <li>Data Structures and Algorithms – Infosys (May 2025)</li>
+              <li>Career Essentials in Generative AI – Microsoft &amp; LinkedIn (April 2025)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coding">
+      <div class="container">
+        <div class="section-label">Problem solving</div>
+        <h2 class="section-title">Coding Profiles</h2>
+        <div class="skills-grid">
+          <a class="skill-group" href="https://leetcode.com/u/AgKNxu3JOy/" target="_blank" rel="noopener"><h3>LeetCode <i class="fa-solid fa-arrow-up-right-from-square accent"></i></h3><p>150+ problems solved · 1 badge</p></a>
+          <a class="skill-group" href="https://www.hackerrank.com/profile/bachhugayathri" target="_blank" rel="noopener"><h3>HackerRank <i class="fa-solid fa-arrow-up-right-from-square accent"></i></h3><p>2 problem-solving badges</p></a>
+          <a class="skill-group" href="https://www.codechef.com/users/labor_tomb_68" target="_blank" rel="noopener"><h3>CodeChef <i class="fa-solid fa-arrow-up-right-from-square accent"></i></h3><p>200+ problems solved</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-label">Let's connect</div>
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-box">
+          <p><i class="fa-solid fa-envelope"></i><a href="mailto:bachhugayathri@gmail.com">bachhugayathri@gmail.com</a></p>
+          <p><i class="fa-solid fa-phone"></i><a href="tel:+918309247285">+91 8309247285</a></p>
+          <p><i class="fa-solid fa-location-dot"></i>Hyderabad, India</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/gayathri-bachhu/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/Gayathri-Bachhu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.hackerrank.com/profile/bachhugayathri" target="_blank" rel="noopener" aria-label="HackerRank"><i class="fa-brands fa-hackerrank"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Bachhu Gayathri · Designed and developed with HTML, CSS &amp; JavaScript</footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+      const icon = menuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
+      });
+    });
+  </script>
+</body>
+</html>
